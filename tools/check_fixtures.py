@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 try:
     from jsonschema import Draft202012Validator
@@ -18,7 +19,7 @@ SCHEMA = ROOT / "schema" / f"v{VERSION}"
 FIXTURE = ROOT / "fixtures" / f"v{VERSION}"
 
 
-def load(path: Path) -> object:
+def load(path: Path) -> Any:
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
 
@@ -44,7 +45,7 @@ def require(condition: bool, message: str) -> None:
         raise SystemExit(message)
 
 
-def check_contract(document: object, name: str) -> None:
+def check_contract(document: Any, name: str) -> None:
     require(isinstance(document, dict), f"{name}: object expected")
     require(document.get("contract") == VERSION, f"{name}: wrong contract")
 
@@ -58,8 +59,14 @@ def check_repo(case: Path) -> None:
     paths = [task["path"] for task in expect["tasks"]]
     require(paths == sorted(paths, key=code_point_key), f"{expect_path}: tasks not sorted")
     require(len(paths) == len(set(paths)), f"{expect_path}: duplicate task path")
-    require(len(paths) == len(set(task["id"] for task in expect["tasks"])), f"{expect_path}: duplicate id")
-    require(expect["invalid"] == sorted(expect["invalid"], key=code_point_key), f"{expect_path}: invalid not sorted")
+    require(
+        len(paths) == len({task["id"] for task in expect["tasks"]}),
+        f"{expect_path}: duplicate id",
+    )
+    require(
+        expect["invalid"] == sorted(expect["invalid"], key=code_point_key),
+        f"{expect_path}: invalid not sorted",
+    )
     readmes = [readme["path"] for readme in expect["readmes"]]
     require(readmes == sorted(readmes, key=code_point_key), f"{expect_path}: readmes not sorted")
     tasks_dir = case / "tasks"
