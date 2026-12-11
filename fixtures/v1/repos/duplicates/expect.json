@@ -1,0 +1,60 @@
+{
+  "contract": 1,
+  "config": {
+    "version": 1,
+    "inboxPrefixes": [
+      "inbox"
+    ],
+    "notePrefixes": [
+      "note"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "41-0001",
+      "title": "y",
+      "group": null,
+      "topic": null,
+      "text": "y",
+      "created": 1,
+      "updated": 500,
+      "done": false,
+      "archived": false,
+      "body": "",
+      "path": "41-0001_y.md"
+    },
+    {
+      "id": "42-0001",
+      "title": "right",
+      "group": null,
+      "topic": null,
+      "text": "right",
+      "created": 1,
+      "updated": 900,
+      "done": false,
+      "archived": false,
+      "body": "\nWinner body.\n",
+      "path": "42-0001_right.md"
+    },
+    {
+      "id": "40-0001",
+      "title": "b: x",
+      "group": "b",
+      "topic": null,
+      "text": "x",
+      "created": 1,
+      "updated": 200,
+      "done": false,
+      "archived": false,
+      "body": "",
+      "path": "b/40-0001_b_x.md"
+    }
+  ],
+  "invalid": [],
+  "readmes": [],
+  "order": {
+    "groups": [],
+    "children": {},
+    "tasks": {}
+  }
+}

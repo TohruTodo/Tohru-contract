@@ -1,0 +1,9 @@
+{
+  "contract": 1,
+  "type": "save_config",
+  "config": {
+    "version": 1,
+    "inboxPrefixes": ["inbox", "todo"],
+    "notePrefixes": ["note"]
+  }
+}

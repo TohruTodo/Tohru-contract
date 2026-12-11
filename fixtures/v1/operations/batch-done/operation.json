@@ -1,0 +1,6 @@
+{
+  "contract": 1,
+  "type": "set_done",
+  "ids": ["1-0001", "2-0002"],
+  "done": true
+}

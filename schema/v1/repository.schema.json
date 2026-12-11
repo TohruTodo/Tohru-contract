@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tohru repository read model",
+  "type": "object",
+  "required": ["contract", "config", "tasks", "invalid", "readmes", "order"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": 1 },
+    "config": {
+      "type": "object",
+      "required": ["version", "inboxPrefixes", "notePrefixes"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "inboxPrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "notePrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/task" }
+    },
+    "invalid": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "readmes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "body"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "body": { "type": "string" }
+        }
+      }
+    },
+    "order": { "$ref": "#/$defs/order" }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "group",
+        "topic",
+        "text",
+        "created",
+        "updated",
+        "done",
+        "archived",
+        "body",
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "group": { "type": ["string", "null"] },
+        "topic": { "type": ["string", "null"] },
+        "text": { "type": "string" },
+        "created": { "type": "integer" },
+        "updated": { "type": "integer" },
+        "done": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "body": { "type": "string" },
+        "path": {
+          "type": "string",
+          "pattern": "^(?:[^/\\\\]+/)*[^/\\\\]+\\.md$"
+        }
+      }
+    },
+    "order": {
+      "type": "object",
+      "required": ["groups", "children", "tasks"],
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "children": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "tasks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

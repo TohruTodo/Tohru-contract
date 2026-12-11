@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tohru write cases",
+  "type": "object",
+  "required": [
+    "contract",
+    "serialize",
+    "order_serialize",
+    "config_serialize",
+    "targets",
+    "rewrite",
+    "rebase"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": 1 },
+    "serialize": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "task", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "task": { "$ref": "#/$defs/taskInput" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "order_serialize": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "order", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "order": { "$ref": "#/$defs/order" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "config_serialize": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "config", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "config": { "$ref": "#/$defs/config" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "body", "targets"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "body": { "type": "string" },
+          "targets": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "rewrite": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "body",
+          "oldLeaf",
+          "newPath",
+          "sourcePath",
+          "oldTitle",
+          "newTitle",
+          "result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "body": { "type": "string" },
+          "oldLeaf": { "type": "string", "minLength": 1 },
+          "newPath": { "type": "string", "minLength": 1 },
+          "sourcePath": { "type": "string", "minLength": 1 },
+          "oldTitle": { "type": "string" },
+          "newTitle": { "type": "string" },
+          "result": { "type": "string" }
+        }
+      }
+    },
+    "rebase": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "body", "sourcePath", "pathByLeaf", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "body": { "type": "string" },
+          "sourcePath": { "type": "string", "minLength": 1 },
+          "pathByLeaf": {
+            "type": "object",
+            "additionalProperties": { "type": "string", "minLength": 1 }
+          },
+          "result": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "taskInput": {
+      "type": "object",
+      "required": ["id", "title", "created", "updated", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "created": { "type": "integer" },
+        "updated": { "type": "integer" },
+        "body": { "type": "string" }
+      }
+    },
+    "order": {
+      "type": "object",
+      "required": ["groups", "children", "tasks"],
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "children": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "tasks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "required": ["version", "inboxPrefixes", "notePrefixes"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "inboxPrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "notePrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

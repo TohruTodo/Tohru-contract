@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tohru text cases",
+  "type": "object",
+  "required": ["contract", "title", "slug", "frontmatter", "order", "config"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": 1 },
+    "title": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "title", "inboxPrefixes", "group", "topic", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "title": { "type": "string" },
+          "inboxPrefixes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          },
+          "group": { "type": ["string", "null"] },
+          "topic": { "type": ["string", "null"] },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "slug": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "input", "slug"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "input": { "type": "string" },
+          "slug": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "frontmatter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "state", "text", "parsed"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "state": {
+            "type": "object",
+            "required": ["done", "archived"],
+            "additionalProperties": false,
+            "properties": {
+              "done": { "type": "boolean" },
+              "archived": { "type": "boolean" }
+            }
+          },
+          "text": { "type": "string" },
+          "parsed": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["id", "title", "created", "updated", "body"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "title": { "type": "string" },
+                  "created": { "type": "integer" },
+                  "updated": { "type": "integer" },
+                  "body": { "type": "string" }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "text", "order"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "text": { "type": "string" },
+          "order": { "$ref": "#/$defs/order" }
+        }
+      }
+    },
+    "config": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "text", "config"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "text": { "type": "string" },
+          "config": { "$ref": "#/$defs/config" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "order": {
+      "type": "object",
+      "required": ["groups", "children", "tasks"],
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "children": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "tasks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "required": ["version", "inboxPrefixes", "notePrefixes"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "inboxPrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "notePrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

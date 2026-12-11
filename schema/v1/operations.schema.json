@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tohru operation",
+  "type": "object",
+  "required": ["contract", "type"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": { "const": 1 },
+    "type": {
+      "enum": [
+        "save",
+        "set_done",
+        "set_archived",
+        "remove",
+        "save_readme",
+        "save_config"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": ["id", "title", "created", "updated", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "created": { "type": "integer" },
+        "updated": { "type": "integer" },
+        "body": { "type": "string" },
+        "done": { "type": "boolean" },
+        "archived": { "type": "boolean" }
+      }
+    },
+    "ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "done": { "type": "boolean" },
+    "archived": { "type": "boolean" },
+    "now": { "type": "integer" },
+    "segments": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "body": { "type": "string" },
+    "config": {
+      "type": "object",
+      "required": ["version", "inboxPrefixes", "notePrefixes"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "inboxPrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "notePrefixes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "save" } } },
+      "then": { "required": ["task"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "set_done" } } },
+      "then": { "required": ["ids", "done"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "set_archived" } } },
+      "then": { "required": ["ids", "archived"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "remove" } } },
+      "then": { "required": ["ids"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "save_readme" } } },
+      "then": { "required": ["segments", "body"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "save_config" } } },
+      "then": { "required": ["config"] }
+    }
+  ]
+}

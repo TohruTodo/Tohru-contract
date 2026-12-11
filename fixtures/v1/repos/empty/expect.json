@@ -1,0 +1,20 @@
+{
+  "contract": 1,
+  "config": {
+    "version": 1,
+    "inboxPrefixes": [
+      "inbox"
+    ],
+    "notePrefixes": [
+      "note"
+    ]
+  },
+  "tasks": [],
+  "invalid": [],
+  "readmes": [],
+  "order": {
+    "groups": [],
+    "children": {},
+    "tasks": {}
+  }
+}

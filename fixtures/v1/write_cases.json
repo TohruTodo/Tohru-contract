@@ -1,0 +1,327 @@
+{
+  "contract": 1,
+  "serialize": [
+    {
+      "name": "basic",
+      "task": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": "First.\n"
+      },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\nFirst.\n"
+    },
+    {
+      "name": "empty_body",
+      "task": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\n"
+    },
+    {
+      "name": "body_leading_newline",
+      "task": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": "\nline\n"
+      },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\n\nline\n"
+    },
+    {
+      "name": "title_single_line",
+      "task": {
+        "id": "1-0001",
+        "title": "a\nb\r c  ",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      },
+      "text": "---\nid: 1-0001\ntitle: a b  c\ncreated: 10\nupdated: 20\n---\n"
+    },
+    {
+      "name": "title_white_space_trim",
+      "task": {
+        "id": "1-0001",
+        "title": "\u00a0 spaced \u00a0",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      },
+      "text": "---\nid: 1-0001\ntitle: spaced\ncreated: 10\nupdated: 20\n---\n"
+    }
+  ],
+  "order_serialize": [
+    {
+      "name": "full",
+      "order": {
+        "groups": ["work"],
+        "children": { "work": ["k:1", "t:ui"] },
+        "tasks": { "work|ui": ["1"] }
+      },
+      "text": "{\n  \"groups\": [\"work\"],\n  \"children\": {\"work\": [\"k:1\", \"t:ui\"]},\n  \"tasks\": {\"work|ui\": [\"1\"]}\n}\n"
+    },
+    {
+      "name": "empty",
+      "order": { "groups": [], "children": {}, "tasks": {} },
+      "text": "{\n  \"groups\": [],\n  \"children\": {},\n  \"tasks\": {}\n}\n"
+    },
+    {
+      "name": "escaping",
+      "order": {
+        "groups": ["a\"b", "c\\d"],
+        "children": {},
+        "tasks": {}
+      },
+      "text": "{\n  \"groups\": [\"a\\\"b\", \"c\\\\d\"],\n  \"children\": {},\n  \"tasks\": {}\n}\n"
+    },
+    {
+      "name": "escaping_control",
+      "order": {
+        "groups": ["a\tb"],
+        "children": {},
+        "tasks": {}
+      },
+      "text": "{\n  \"groups\": [\"a\\tb\"],\n  \"children\": {},\n  \"tasks\": {}\n}\n"
+    }
+  ],
+  "config_serialize": [
+    {
+      "name": "default",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      },
+      "text": "{\n  \"version\": 1,\n  \"inboxPrefixes\": [\"inbox\"],\n  \"notePrefixes\": [\"note\"]\n}\n"
+    },
+    {
+      "name": "custom",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox", "todo"],
+        "notePrefixes": ["memo", "note"]
+      },
+      "text": "{\n  \"version\": 1,\n  \"inboxPrefixes\": [\"inbox\", \"todo\"],\n  \"notePrefixes\": [\"memo\", \"note\"]\n}\n"
+    }
+  ],
+  "targets": [
+    {
+      "name": "inline",
+      "body": "[two](../b/2-0002_two.md)\n",
+      "targets": ["2-0002_two.md"]
+    },
+    {
+      "name": "angle_space",
+      "body": "[two](<../b/2-0002 sp ace.md>)\n",
+      "targets": ["2-0002 sp ace.md"]
+    },
+    {
+      "name": "fragment",
+      "body": "[two](2-0002_two.md#head)\n",
+      "targets": ["2-0002_two.md"]
+    },
+    {
+      "name": "encoded",
+      "body": "[two](2-0002%5Ftwo.md)\n",
+      "targets": ["2-0002_two.md"]
+    },
+    {
+      "name": "image",
+      "body": "![two](2-0002_two.md)\n",
+      "targets": ["2-0002_two.md"]
+    },
+    {
+      "name": "absolute_url",
+      "body": "[two](https://example.com/2-0002_two.md)\n",
+      "targets": []
+    },
+    {
+      "name": "mailto",
+      "body": "[x](mailto:user@example.com)\n",
+      "targets": []
+    },
+    {
+      "name": "code_fence",
+      "body": "```\n[two](2-0002_two.md)\n```\n",
+      "targets": []
+    },
+    {
+      "name": "code_span",
+      "body": "`[two](2-0002_two.md)`\n",
+      "targets": []
+    },
+    {
+      "name": "html",
+      "body": "<a href=\"2-0002_two.md\">x</a>\n",
+      "targets": []
+    },
+    {
+      "name": "duplicates",
+      "body": "[two](2-0002_two.md) and [again](2-0002_two.md)\n",
+      "targets": ["2-0002_two.md"]
+    },
+    {
+      "name": "reference_definition",
+      "body": "[two]: 2-0002_two.md\n\n[two]\n",
+      "targets": ["2-0002_two.md"]
+    },
+    {
+      "name": "not_markdown",
+      "body": "[x](note.txt)\n",
+      "targets": []
+    },
+    {
+      "name": "fragment_only",
+      "body": "[x](#head)\n",
+      "targets": []
+    },
+    {
+      "name": "encoded_angle_fragment",
+      "body": "[x](<2-0002%5Ftwo.md#h>)\n",
+      "targets": ["2-0002_two.md"]
+    }
+  ],
+  "rewrite": [
+    {
+      "name": "label_replaced",
+      "body": "[Two](../b/2-0002_two.md)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "work/2-0002_two.md",
+      "sourcePath": "work/1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two renamed",
+      "result": "[Two renamed](2-0002_two.md)\n"
+    },
+    {
+      "name": "custom_label_kept",
+      "body": "[read this](../b/2-0002_two.md)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "work/2-0002_two.md",
+      "sourcePath": "work/1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two renamed",
+      "result": "[read this](2-0002_two.md)\n"
+    },
+    {
+      "name": "fragment_preserved",
+      "body": "[Two](../b/2-0002_two.md#head)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "work/2-0002_two.md",
+      "sourcePath": "work/1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two",
+      "result": "[Two](2-0002_two.md#head)\n"
+    },
+    {
+      "name": "angle_space",
+      "body": "[Two](<../b/2-0002 sp ace.md>)\n",
+      "oldLeaf": "2-0002 sp ace.md",
+      "newPath": "work/ui/2-0002 sp ace.md",
+      "sourcePath": "work/1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two",
+      "result": "[Two](<ui/2-0002 sp ace.md>)\n"
+    },
+    {
+      "name": "encoded",
+      "body": "[Two](2-0002%5Ftwo.md)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "a/2-0002_two.md",
+      "sourcePath": "1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two",
+      "result": "[Two](a/2-0002_two.md)\n"
+    },
+    {
+      "name": "absolute_unchanged",
+      "body": "[Two](https://example.com/2-0002_two.md)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "a/2-0002_two.md",
+      "sourcePath": "1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two",
+      "result": "[Two](https://example.com/2-0002_two.md)\n"
+    },
+    {
+      "name": "multiple_only_matching",
+      "body": "[Two](2-0002_two.md) and [Other](3-0003_three.md)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "a/2-0002_two.md",
+      "sourcePath": "1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two",
+      "result": "[Two](a/2-0002_two.md) and [Other](3-0003_three.md)\n"
+    },
+    {
+      "name": "new_title_escaped",
+      "body": "[Two](2-0002_two.md)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "a/2-0002_two.md",
+      "sourcePath": "1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "A[B]C",
+      "result": "[A\\[B\\]C](a/2-0002_two.md)\n"
+    },
+    {
+      "name": "other_leaf_unchanged",
+      "body": "[Other](3-0003_three.md)\n",
+      "oldLeaf": "2-0002_two.md",
+      "newPath": "a/2-0002_two.md",
+      "sourcePath": "1-0001_one.md",
+      "oldTitle": "Two",
+      "newTitle": "Two",
+      "result": "[Other](3-0003_three.md)\n"
+    }
+  ],
+  "rebase": [
+    {
+      "name": "basic",
+      "body": "[two](../x/2-0002_two.md)\n",
+      "sourcePath": "work/1-0001_one.md",
+      "pathByLeaf": { "2-0002_two.md": "work/ui/2-0002_two.md" },
+      "result": "[two](ui/2-0002_two.md)\n"
+    },
+    {
+      "name": "fragment_preserved",
+      "body": "[two](../x/2-0002_two.md#h)\n",
+      "sourcePath": "work/1-0001_one.md",
+      "pathByLeaf": { "2-0002_two.md": "work/ui/2-0002_two.md" },
+      "result": "[two](ui/2-0002_two.md#h)\n"
+    },
+    {
+      "name": "unknown_leaf_unchanged",
+      "body": "[other](../x/3-0003_three.md)\n",
+      "sourcePath": "work/1-0001_one.md",
+      "pathByLeaf": { "2-0002_two.md": "work/ui/2-0002_two.md" },
+      "result": "[other](../x/3-0003_three.md)\n"
+    },
+    {
+      "name": "absolute_unchanged",
+      "body": "[two](https://example.com/2-0002_two.md)\n",
+      "sourcePath": "work/1-0001_one.md",
+      "pathByLeaf": { "2-0002_two.md": "work/ui/2-0002_two.md" },
+      "result": "[two](https://example.com/2-0002_two.md)\n"
+    },
+    {
+      "name": "angle_space",
+      "body": "[two](<../x/2-0002 sp ace.md>)\n",
+      "sourcePath": "work/1-0001_one.md",
+      "pathByLeaf": { "2-0002 sp ace.md": "work/ui/2-0002 sp ace.md" },
+      "result": "[two](<ui/2-0002 sp ace.md>)\n"
+    },
+    {
+      "name": "up_two_levels",
+      "body": "[two](../x/2-0002_two.md)\n",
+      "sourcePath": "_done/work/1-0001_one.md",
+      "pathByLeaf": { "2-0002_two.md": "2-0002_two.md" },
+      "result": "[two](../../2-0002_two.md)\n"
+    }
+  ]
+}

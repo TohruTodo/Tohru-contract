@@ -1,0 +1,5 @@
+{
+  "groups": ["work"],
+  "children": {"work": ["t:ui", "k:2-0002"]},
+  "tasks": {"work|ui": ["3-0003"]}
+}

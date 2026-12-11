@@ -1,0 +1,963 @@
+{
+  "contract": 1,
+  "title": [
+    {
+      "name": "plain",
+      "title": "one",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "one"
+    },
+    {
+      "name": "tagged",
+      "title": "work: weekly",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "weekly"
+    },
+    {
+      "name": "body_case_preserved",
+      "title": "Work: Weekly",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "Weekly"
+    },
+    {
+      "name": "group_underscore",
+      "title": "work_reports: weekly",
+      "inboxPrefixes": ["inbox"],
+      "group": "work reports",
+      "topic": null,
+      "text": "weekly"
+    },
+    {
+      "name": "group_hyphen",
+      "title": "work-reports: weekly",
+      "inboxPrefixes": ["inbox"],
+      "group": "work-reports",
+      "topic": null,
+      "text": "weekly"
+    },
+    {
+      "name": "topic",
+      "title": "work(ui): weekly",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": "ui",
+      "text": "weekly"
+    },
+    {
+      "name": "topic_hyphen",
+      "title": "work(ui-tests): x",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": "ui-tests",
+      "text": "x"
+    },
+    {
+      "name": "topic_space",
+      "title": "work(ui tests): x",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": "ui tests",
+      "text": "x"
+    },
+    {
+      "name": "empty_topic",
+      "title": "work(): x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work(): x"
+    },
+    {
+      "name": "empty_body",
+      "title": "work:",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work:"
+    },
+    {
+      "name": "empty_body_spaces",
+      "title": "work:   ",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work:"
+    },
+    {
+      "name": "time_guard",
+      "title": "12:30 standup",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "12:30 standup"
+    },
+    {
+      "name": "time_only",
+      "title": "12:30",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "12:30"
+    },
+    {
+      "name": "one_digit_group_with_colon",
+      "title": "1:23:45 x",
+      "inboxPrefixes": ["inbox"],
+      "group": "1",
+      "topic": null,
+      "text": "23:45 x"
+    },
+    {
+      "name": "one_digit_time_guard",
+      "title": "1:23 x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "1:23 x"
+    },
+    {
+      "name": "scheme_http",
+      "title": "http: //example.com",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "http: //example.com"
+    },
+    {
+      "name": "scheme_mailto",
+      "title": "mailto: user@example.com",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "mailto: user@example.com"
+    },
+    {
+      "name": "body_double_slash",
+      "title": "work: //server/share",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work: //server/share"
+    },
+    {
+      "name": "body_backslash",
+      "title": "work: \\server",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work: \\server"
+    },
+    {
+      "name": "inbox",
+      "title": "inbox: buy milk",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "buy milk"
+    },
+    {
+      "name": "inbox_uppercase",
+      "title": "Inbox: buy",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "buy"
+    },
+    {
+      "name": "custom_alias",
+      "title": "todo: x",
+      "inboxPrefixes": ["inbox", "todo"],
+      "group": null,
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "alias_normalized",
+      "title": "TODO: x",
+      "inboxPrefixes": [" Inbox ", "TODO", ""],
+      "group": null,
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "body_colon",
+      "title": "work: a: b",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "a: b"
+    },
+    {
+      "name": "body_inner_spaces",
+      "title": "work:  spaced   text ",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "spaced   text"
+    },
+    {
+      "name": "surrounding_spaces",
+      "title": "  work: x  ",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "empty_body_with_topic",
+      "title": "work(ui):",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work(ui):"
+    },
+    {
+      "name": "no_prefix",
+      "title": "(ui): x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "(ui): x"
+    },
+    {
+      "name": "space_before_topic",
+      "title": "work (ui): x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work (ui): x"
+    },
+    {
+      "name": "topic_leading_space",
+      "title": "work( ui ): x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work( ui ): x"
+    },
+    {
+      "name": "space_before_colon",
+      "title": "work(ui) : x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work(ui) : x"
+    },
+    {
+      "name": "greek",
+      "title": "ΣΟΦΟΣ: x",
+      "inboxPrefixes": ["inbox"],
+      "group": "σοφος",
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "turkish",
+      "title": "İSTANBUL: x",
+      "inboxPrefixes": ["inbox"],
+      "group": "i̇stanbul",
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "vietnamese",
+      "title": "Nhóm_Công_Việc(báo cáo): Việc",
+      "inboxPrefixes": ["inbox"],
+      "group": "nhóm công việc",
+      "topic": "báo cáo",
+      "text": "Việc"
+    },
+    {
+      "name": "nbsp_edges",
+      "title": "\u00a0work: x\u00a0",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "nbsp_body",
+      "title": "work:\u00a0x",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "nbsp_only_body",
+      "title": "work:\u00a0",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work:"
+    },
+    {
+      "name": "inbox_empty",
+      "title": "inbox:",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "inbox:"
+    },
+    {
+      "name": "body_no_space",
+      "title": "work:_x",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "_x"
+    },
+    {
+      "name": "body_underscore_space",
+      "title": "work:_ x",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "_ x"
+    },
+    {
+      "name": "prefix_trailing_underscore",
+      "title": "work_(ui): x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "work_(ui): x"
+    },
+    {
+      "name": "double_colon",
+      "title": "work:: x",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": ": x"
+    },
+    {
+      "name": "group_with_digit",
+      "title": "work2: x",
+      "inboxPrefixes": ["inbox"],
+      "group": "work2",
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "group_starts_with_digit",
+      "title": "2work: x",
+      "inboxPrefixes": ["inbox"],
+      "group": "2work",
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "time_lookalike",
+      "title": "123:45 x",
+      "inboxPrefixes": ["inbox"],
+      "group": "123",
+      "topic": null,
+      "text": "45 x"
+    },
+    {
+      "name": "time_two_digit_lookalike",
+      "title": "99:99 x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "99:99 x"
+    },
+    {
+      "name": "inbox_with_topic",
+      "title": "inbox(ui): x",
+      "inboxPrefixes": ["inbox"],
+      "group": null,
+      "topic": null,
+      "text": "x"
+    },
+    {
+      "name": "body_tab",
+      "title": "work:\tx",
+      "inboxPrefixes": ["inbox"],
+      "group": "work",
+      "topic": null,
+      "text": "x"
+    }
+  ],
+  "slug": [
+    {
+      "name": "vietnamese",
+      "input": "Nhóm Công Việc: Báo cáo tuần",
+      "slug": "nhóm_công_việc_báo_cáo_tuần"
+    },
+    {
+      "name": "nfc_nfd",
+      "input": "Nho\u0301m Co\u0302ng Vie\u0323\u0302c",
+      "slug": "nhóm_công_việc"
+    },
+    {
+      "name": "blank",
+      "input": "   ",
+      "slug": "task"
+    },
+    {
+      "name": "punctuation_only",
+      "input": "!!!",
+      "slug": "task"
+    },
+    {
+      "name": "hyphens_only",
+      "input": "---",
+      "slug": "task"
+    },
+    {
+      "name": "long_ascii",
+      "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "slug": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "truncate_then_trim",
+      "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA!B",
+      "slug": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "truncate_code_point",
+      "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA𐐀b",
+      "slug": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa𐐨"
+    },
+    {
+      "name": "turkish",
+      "input": "İSTANBUL",
+      "slug": "i̇stanbul"
+    },
+    {
+      "name": "greek",
+      "input": "ΣΟΦΟΣ",
+      "slug": "σοφος"
+    },
+    {
+      "name": "sigma_apostrophe",
+      "input": "AΣ'",
+      "slug": "aς"
+    },
+    {
+      "name": "sigma_pair",
+      "input": "ΣΣ",
+      "slug": "σς"
+    },
+    {
+      "name": "sigma_single",
+      "input": "Σ",
+      "slug": "σ"
+    },
+    {
+      "name": "ligature",
+      "input": "ﬁle",
+      "slug": "ﬁle"
+    },
+    {
+      "name": "sharp_s",
+      "input": "ẞ",
+      "slug": "ß"
+    },
+    {
+      "name": "underscore_run",
+      "input": "a__b",
+      "slug": "a_b"
+    },
+    {
+      "name": "underscore_edges",
+      "input": "__a__",
+      "slug": "a"
+    },
+    {
+      "name": "dot",
+      "input": "a.b",
+      "slug": "a_b"
+    },
+    {
+      "name": "nbsp",
+      "input": "a\u00a0b",
+      "slug": "a_b"
+    },
+    {
+      "name": "line_separator",
+      "input": "a\u2028b",
+      "slug": "a_b"
+    },
+    {
+      "name": "emoji",
+      "input": "a😀b",
+      "slug": "a_b"
+    },
+    {
+      "name": "zero_width_joiner",
+      "input": "a\u200db",
+      "slug": "a_b"
+    },
+    {
+      "name": "combining_mark",
+      "input": "a\u0301",
+      "slug": "á"
+    },
+    {
+      "name": "title_with_prefix",
+      "input": "work(ui): x",
+      "slug": "work_ui_x"
+    },
+    {
+      "name": "year_quarter",
+      "input": "2026 Q1",
+      "slug": "2026_q1"
+    }
+  ],
+  "frontmatter": [
+    {
+      "name": "minimal",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "body_no_trailing_newline",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\nline1\nline2",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": "line1\nline2"
+      }
+    },
+    {
+      "name": "body_trailing_newline",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\nline1\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": "line1\n"
+      }
+    },
+    {
+      "name": "crlf",
+      "state": { "done": false, "archived": false },
+      "text": "---\r\nid: 1-0001\r\ntitle: one\r\ncreated: 10\r\nupdated: 20\r\n---\r\nline1\r\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": "line1\n"
+      }
+    },
+    {
+      "name": "cr_only",
+      "state": { "done": false, "archived": false },
+      "text": "---\rid: 1-0001\r title: one\rcreated: 10\rupdated: 20\r---\rline1\r",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": "line1\n"
+      }
+    },
+    {
+      "name": "extra_keys",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\nsource: web\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "spaced_colon",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid :  1-0001\ntitle :  one \ncreated : 10\nupdated : 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "colon_in_value",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: a: b\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "a: b",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "duplicate_key_last_wins",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: first\ntitle: one\ncreated: 10\nupdated: 20\nid: last\n---\n",
+      "parsed": {
+        "id": "last",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "missing_id",
+      "state": { "done": false, "archived": false },
+      "text": "---\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "missing_title",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "empty_id",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid:\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "missing_created",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "missing_updated",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "created_not_number",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: soon\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "created_float",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10.0\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "created_overflow",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 9223372036854775808\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "created_plus",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: +5\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 5,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "created_negative",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: -5\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": -5,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "no_frontmatter",
+      "state": { "done": false, "archived": false },
+      "text": "hello\n",
+      "parsed": null
+    },
+    {
+      "name": "unterminated",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n",
+      "parsed": null
+    },
+    {
+      "name": "first_line_spaced",
+      "state": { "done": false, "archived": false },
+      "text": "--- \nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "bom",
+      "state": { "done": false, "archived": false },
+      "text": "\ufeff---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "line_without_colon",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\nbad line\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "blank_header_line",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\n\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "empty_header",
+      "state": { "done": false, "archived": false },
+      "text": "---\n---\n",
+      "parsed": null
+    },
+    {
+      "name": "body_delimiter",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\n---\nline\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": "---\nline\n"
+      }
+    },
+    {
+      "name": "empty_title",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle:\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "title_trim",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle:   spaced   \ncreated: 10\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "spaced",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "title_nbsp_trim",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: 1-0001\ntitle: \u00a0spaced\u00a0\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "spaced",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "state_flags",
+      "state": { "done": true, "archived": true },
+      "text": "---\nid: 1-0001\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "1-0001",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    },
+    {
+      "name": "id_with_colon",
+      "state": { "done": false, "archived": false },
+      "text": "---\nid: a:b\ntitle: one\ncreated: 10\nupdated: 20\n---\n",
+      "parsed": {
+        "id": "a:b",
+        "title": "one",
+        "created": 10,
+        "updated": 20,
+        "body": ""
+      }
+    }
+  ],
+  "order": [
+    {
+      "name": "full",
+      "text": "{\n  \"groups\": [\"work\"],\n  \"children\": {\"work\": [\"k:1\", \"t:ui\"]},\n  \"tasks\": {\"work|ui\": [\"1\"]}\n}\n",
+      "order": {
+        "groups": ["work"],
+        "children": { "work": ["k:1", "t:ui"] },
+        "tasks": { "work|ui": ["1"] }
+      }
+    },
+    {
+      "name": "empty_object",
+      "text": "{}",
+      "order": { "groups": [], "children": {}, "tasks": {} }
+    },
+    {
+      "name": "malformed",
+      "text": "{oops",
+      "order": { "groups": [], "children": {}, "tasks": {} }
+    },
+    {
+      "name": "array_document",
+      "text": "[]",
+      "order": { "groups": [], "children": {}, "tasks": {} }
+    },
+    {
+      "name": "non_string_entries_dropped",
+      "text": "{\"groups\":[\"a\",1,null,{\"x\":1}],\"children\":{\"a\":[\"k:1\",2]},\"tasks\":{\"a|b\":\"1\"}}",
+      "order": {
+        "groups": ["a"],
+        "children": { "a": ["k:1"] },
+        "tasks": { "a|b": [] }
+      }
+    },
+    {
+      "name": "unknown_fields_dropped",
+      "text": "{\"groups\":[\"a\"],\"children\":{},\"tasks\":{},\"extra\":true}",
+      "order": { "groups": ["a"], "children": {}, "tasks": {} }
+    },
+    {
+      "name": "null_fields",
+      "text": "{\"groups\":null,\"children\":null,\"tasks\":null}",
+      "order": { "groups": [], "children": {}, "tasks": {} }
+    },
+    {
+      "name": "unicode_escape",
+      "text": "{\"groups\":[\"caf\\u00e9\"],\"children\":{},\"tasks\":{}}",
+      "order": { "groups": ["café"], "children": {}, "tasks": {} }
+    }
+  ],
+  "config": [
+    {
+      "name": "default_file",
+      "text": "{\n  \"version\": 1,\n  \"inboxPrefixes\": [\"inbox\"],\n  \"notePrefixes\": [\"note\"]\n}\n",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "empty_object",
+      "text": "{}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "malformed",
+      "text": "{oops",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "version_2",
+      "text": "{\"version\":2,\"inboxPrefixes\":[\"todo\"],\"notePrefixes\":[\"memo\"]}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "normalize",
+      "text": "{\"version\":1,\"inboxPrefixes\":[\" Inbox \",\"TODO\",\"\",\"todo\"],\"notePrefixes\":[\" Note \",\"\"]}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox", "todo"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "note_empty",
+      "text": "{\"version\":1,\"inboxPrefixes\":[\"inbox\"],\"notePrefixes\":[]}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": []
+      }
+    },
+    {
+      "name": "note_not_array",
+      "text": "{\"version\":1,\"inboxPrefixes\":[\"inbox\"],\"notePrefixes\":\"memo\"}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "inbox_not_array",
+      "text": "{\"version\":1,\"inboxPrefixes\":\"todo\",\"notePrefixes\":[\"note\"]}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "inbox_missing",
+      "text": "{\"version\":1,\"notePrefixes\":[\"note\"]}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "inbox_blanks",
+      "text": "{\"version\":1,\"inboxPrefixes\":[\"  \",\"\"],\"notePrefixes\":[\"note\"]}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    },
+    {
+      "name": "unknown_fields",
+      "text": "{\"version\":1,\"inboxPrefixes\":[\"inbox\"],\"notePrefixes\":[\"note\"],\"x\":1}",
+      "config": {
+        "version": 1,
+        "inboxPrefixes": ["inbox"],
+        "notePrefixes": ["note"]
+      }
+    }
+  ]
+}

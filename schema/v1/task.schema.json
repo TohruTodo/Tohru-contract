@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tohru task",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "group",
+    "topic",
+    "text",
+    "created",
+    "updated",
+    "done",
+    "archived",
+    "body",
+    "path"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "group": { "type": ["string", "null"] },
+    "topic": { "type": ["string", "null"] },
+    "text": { "type": "string" },
+    "created": { "type": "integer" },
+    "updated": { "type": "integer" },
+    "done": { "type": "boolean" },
+    "archived": { "type": "boolean" },
+    "body": { "type": "string" },
+    "path": {
+      "type": "string",
+      "pattern": "^(?:[^/\\\\]+/)*[^/\\\\]+\\.md$"
+    }
+  }
+}

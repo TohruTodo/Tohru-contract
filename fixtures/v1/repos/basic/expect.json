@@ -1,0 +1,119 @@
+{
+  "contract": 1,
+  "config": {
+    "version": 1,
+    "inboxPrefixes": [
+      "inbox"
+    ],
+    "notePrefixes": [
+      "note"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "1-0001",
+      "title": "one",
+      "group": null,
+      "topic": null,
+      "text": "one",
+      "created": 10,
+      "updated": 40,
+      "done": false,
+      "archived": false,
+      "body": "\nFirst body.\n",
+      "path": "1-0001_one.md"
+    },
+    {
+      "id": "5-0005",
+      "title": "old",
+      "group": null,
+      "topic": null,
+      "text": "old",
+      "created": 10,
+      "updated": 60,
+      "done": false,
+      "archived": true,
+      "body": "",
+      "path": "_archived/5-0005_old.md"
+    },
+    {
+      "id": "6-0006",
+      "title": "old done",
+      "group": null,
+      "topic": null,
+      "text": "old done",
+      "created": 10,
+      "updated": 70,
+      "done": true,
+      "archived": true,
+      "body": "",
+      "path": "_archived/_done/6-0006_old_done.md"
+    },
+    {
+      "id": "4-0004",
+      "title": "done task",
+      "group": null,
+      "topic": null,
+      "text": "done task",
+      "created": 10,
+      "updated": 50,
+      "done": true,
+      "archived": false,
+      "body": "",
+      "path": "_done/4-0004_done_task.md"
+    },
+    {
+      "id": "2-0002",
+      "title": "work: weekly",
+      "group": "work",
+      "topic": null,
+      "text": "weekly",
+      "created": 10,
+      "updated": 30,
+      "done": false,
+      "archived": false,
+      "body": "",
+      "path": "work/2-0002_work_weekly.md"
+    },
+    {
+      "id": "3-0003",
+      "title": "work(ui): fix",
+      "group": "work",
+      "topic": "ui",
+      "text": "fix",
+      "created": 10,
+      "updated": 20,
+      "done": false,
+      "archived": false,
+      "body": "\nFix it.\n",
+      "path": "work/ui/3-0003_work_ui_fix.md"
+    }
+  ],
+  "invalid": [],
+  "readmes": [
+    {
+      "path": "README.md",
+      "body": "Repo note.\n"
+    },
+    {
+      "path": "work/README.md",
+      "body": "Work note.\n"
+    }
+  ],
+  "order": {
+    "groups": [
+      "work"
+    ],
+    "children": {
+      "work": [
+        "t:ui",
+        "k:2-0002"
+      ]
+    },
+    "tasks": {
+      "work|ui": [
+        "3-0003"
+      ]
+    }
+  }
+}

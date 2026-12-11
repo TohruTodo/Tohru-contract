@@ -1,0 +1,62 @@
+{
+  "contract": 1,
+  "config": {
+    "version": 1,
+    "inboxPrefixes": [
+      "inbox",
+      "todo"
+    ],
+    "notePrefixes": [
+      "memo",
+      "note"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "50-0001",
+      "title": "todo: x",
+      "group": null,
+      "topic": null,
+      "text": "x",
+      "created": 1,
+      "updated": 50,
+      "done": false,
+      "archived": false,
+      "body": "",
+      "path": "50-0001_todo_x.md"
+    },
+    {
+      "id": "51-0001",
+      "title": "Todo(ui): y",
+      "group": null,
+      "topic": null,
+      "text": "y",
+      "created": 1,
+      "updated": 51,
+      "done": false,
+      "archived": false,
+      "body": "",
+      "path": "51-0001_todo_ui_y.md"
+    },
+    {
+      "id": "52-0001",
+      "title": "memo: z",
+      "group": "memo",
+      "topic": null,
+      "text": "z",
+      "created": 1,
+      "updated": 52,
+      "done": false,
+      "archived": false,
+      "body": "",
+      "path": "memo/52-0001_memo_z.md"
+    }
+  ],
+  "invalid": [],
+  "readmes": [],
+  "order": {
+    "groups": [],
+    "children": {},
+    "tasks": {}
+  }
+}

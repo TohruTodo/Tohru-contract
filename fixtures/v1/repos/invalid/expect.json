@@ -1,0 +1,46 @@
+{
+  "contract": 1,
+  "config": {
+    "version": 1,
+    "inboxPrefixes": [
+      "inbox"
+    ],
+    "notePrefixes": [
+      "note"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "30-0001",
+      "title": "ok",
+      "group": null,
+      "topic": null,
+      "text": "ok",
+      "created": 1,
+      "updated": 30,
+      "done": false,
+      "archived": false,
+      "body": "",
+      "path": "30-0001_ok.md"
+    }
+  ],
+  "invalid": [
+    "31-0001_wrong.md",
+    "_done/33-0001_work_x.md",
+    "bad.md",
+    "no-title.md",
+    "other/32-0001_work_x.md",
+    "readme.md"
+  ],
+  "readmes": [
+    {
+      "path": "sub/README.md",
+      "body": "Sub note.\n"
+    }
+  ],
+  "order": {
+    "groups": [],
+    "children": {},
+    "tasks": {}
+  }
+}
