@@ -11,6 +11,12 @@ Shared on-disk format and read model for Tohru clients.
   exercise primitives; `repos` and `operations` exercise a full repository.
 - `tools/check_fixtures.py`: validates fixture files and schemas.
 
+## Object format
+
+This repository uses the SHA-256 object format. A SHA-1 repository cannot add
+it as a submodule. Consumers check it out separately, for example with
+`actions/checkout@v7` in CI or a local clone.
+
 ## Using the fixtures
 
 Add this repository as a submodule at `contract/` and run every fixture in
